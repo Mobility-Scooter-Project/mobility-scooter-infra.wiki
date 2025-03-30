@@ -1,20 +1,6 @@
 # Mobility Scooter Project Infrastructure
 This repo is where all infrastructure bootstrapping is hosted for the Mobility Scooter Project being conducted at Cal Poly Pomona, led by Dr. Tingten Chen. The goal of this is to eventually enable a self-service model for new and existing teams within the project.
 
-## Table of Contents
-- Administration
-     - Commands
-- Openstack
-     - Openstack Cloud Controller Manager
-- Terraform
-     - Terraform CDK
-- K3s
-     - Traefik
-     - cert-manager
-     - Headlamp
-     - ArgoCD
-     - Kargo
-
 ## Administration
 In order to obtain credentials for bootstrapping the cluster, login to [Jetstream Cloud](https://js2.jetstream-cloud.org) and create new appliaction credentials under Identity -> Application Credentials. These must contain the **load-balancer_member, reader, member** roles. Save your credentials as either a clouds.yaml file, or an opensh.rc file. Copy these credentials over to `terraform/.env` and `cluster/base/openstack/cloud.conf` respectively. `.example` files are also provided to showcase naming conventions and required values.
 
@@ -65,5 +51,11 @@ k3s is a lightweight distribution of Kubernetes that is simple to install, and c
 ### Traefik
 Traefik is an ingress router, meaning it controls incoming traffic within the cluster, and is installed by default with k3s. It is exposed as a Load Balancer Service that is assigned a floating ip and security group rules by the OCCM. Traefik ships with a dashboard that can be viewed at https://traefik.cis240470.projects.jetstream-cloud.org/dashboard/#/
 
-## cert-manager
-cert-manager is a tool for managing TLS certificates issued to the cluster. Every service that can be served over HTTPS will eventually be served over HTTPS
+### cert-manager
+cert-manager is a tool for managing TLS certificates issued to the cluster. Every service that can be served over HTTPS will eventually be served over HTTPS.
+
+### Headlamp
+Headlamp is a light weight cluster monitoring UI that is used primarily to monitor the CPU and RAM usage of each node in the cluster. It can be viewed at: http://dashboard.cis240470.projects.jetstream-cloud.org/c/main/token
+
+### ArgoCD
+ArgoCD is a continous deployment tool that watches changes in a git repository and updates the cluster appropriately. This will primarily enable self service in the future. The dashboard can be viewed here: https://argocd.cis240470.projects.jetstream-cloud.org
