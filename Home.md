@@ -1,6 +1,9 @@
 # Mobility Scooter Project Infrastructure
 This repo is where all infrastructure bootstrapping is hosted for the Mobility Scooter Project being conducted at Cal Poly Pomona, led by Dr. Tingten Chen. The goal of this is to eventually enable a self-service model for new and existing teams within the project.
 
+## Architecture Diagram
+![MSWA CICD drawio](https://github.com/user-attachments/assets/9de8c9d3-b22e-4247-b40b-f95de0c77ea0)
+
 ## Administration
 In order to obtain credentials for bootstrapping the cluster, login to [Jetstream Cloud](https://js2.jetstream-cloud.org) and create new appliaction credentials under Identity -> Application Credentials. These must contain the **load-balancer_member, reader, member** roles. Save your credentials as either a clouds.yaml file, or an opensh.rc file. Copy these credentials over to `terraform/.env` and `cluster/base/openstack/cloud.conf` respectively. `.example` files are also provided to showcase naming conventions and required values.
 
