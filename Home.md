@@ -49,16 +49,22 @@ Terraform code is natively written in Hashicorp Configuration Language (HCL), wh
 Kubernetes was chosen given our restraints with an extremely limited number of floating ips, security group rules and a decent amount of compute credits. Kubernetes excels at handling variable workloads that only require one external ip, and also has platform-as-a-service (PaaS) capabilities.
 
 ## k3s
-k3s is a lightweight distribution of Kubernetes that is simple to install, and consumes very little vCPU and RAM. K3s was chosen for its ability to run both a control plane and worker nodes on the same machine, meaning we can achieve high availability with only 3 `m3.small` compute instances. 
+[k3s](https://docs.k3s.io/) is a lightweight distribution of Kubernetes that is simple to install, and consumes very little vCPU and RAM. K3s was chosen for its ability to run both a control plane and worker nodes on the same machine, meaning we can achieve high availability with only 3 `m3.small` compute instances. 
 
 ### Traefik
-Traefik is an ingress router, meaning it controls incoming traffic within the cluster, and is installed by default with k3s. It is exposed as a Load Balancer Service that is assigned a floating ip and security group rules by the OCCM. Traefik ships with a dashboard that can be viewed at https://traefik.cis240470.projects.jetstream-cloud.org/dashboard/#/
+[Traefik](https://doc.traefik.io/traefik/) is an ingress router, meaning it controls incoming traffic within the cluster, and is installed by default with k3s. It is exposed as a Load Balancer Service that is assigned a floating ip and security group rules by the OCCM.
 
 ### cert-manager
-cert-manager is a tool for managing TLS certificates issued to the cluster. Every service that can be served over HTTPS will eventually be served over HTTPS.
+[cert-manager](https://cert-manager.io/docs/) is a tool for managing TLS certificates issued to the cluster. Every service that can be served over HTTPS will eventually be served over HTTPS.
+
+### external-dns & Designate Webhook
+(external-dns)[https://kubernetes-sigs.github.io/external-dns/latest/] is a controller for managing DNS records. It used to maintain an Open Stack provider, but it has been deprecated. The [Designate Webhook](https://github.com/inovex/external-dns-openstack-webhook) helm chart creates a custom webhook provider for ExternalDNS that monitors `Ingress` resources and assigns domains specified via an annotation. 
+
+### Keycloack
+[Keycloak](https://www.keycloak.org/documentation) is an open-source SAML and OAuth 2.0 server that ships with a dashboard that is available at: https://keycloak.cis240470.projects.jetstream-cloud.org
 
 ### Headlamp
-Headlamp is a light weight cluster monitoring UI that is used primarily to monitor the CPU and RAM usage of each node in the cluster. It can be viewed at: http://dashboard.cis240470.projects.jetstream-cloud.org/c/main/token
+[Headlamp](https://headlamp.dev/docs/latest/) is a light-weight cluster monitoring UI that is used primarily to monitor the CPU and RAM usage of each node in the cluster. It can be viewed at: http://dashboard.cis240470.projects.jetstream-cloud.org/c/main/token
 
 ### ArgoCD
-ArgoCD is a continous deployment tool that watches changes in a git repository and updates the cluster appropriately. This will primarily enable self service in the future. The dashboard can be viewed here: https://argocd.cis240470.projects.jetstream-cloud.org
+[ArgoCD](https://argo-cd.readthedocs.io/en/stable/) is a continous deployment tool that watches changes in a git repository and updates the cluster appropriately. This will primarily enable self service in the future. The dashboard can be viewed here: https://argocd.cis240470.projects.jetstream-cloud.org
